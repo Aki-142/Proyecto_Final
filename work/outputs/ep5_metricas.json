@@ -1,0 +1,65 @@
+{
+  "pregunta": "Predecir si un accidente es de alta severidad (Severity >= 3)",
+  "fraccion": 0.25,
+  "seed": 42,
+  "n_muestra": 1933087,
+  "n_train": 1546998,
+  "n_test": 386089,
+  "pct_severo_train": 19.496211371960403,
+  "pct_severo_test": 19.505606220327437,
+  "pesos": {
+    "clase_1": 2.564600836853378,
+    "clase_0": 0.6210887816848029
+  },
+  "excluidas_varianza": [
+    "bump",
+    "roundabout",
+    "turningloop"
+  ],
+  "hiperparametros": {
+    "numTrees": 60,
+    "maxDepth": 10,
+    "maxBins": 64,
+    "subsamplingRate": 0.8
+  },
+  "stages": [
+    "SQLTransformer",
+    "StringIndexerModel",
+    "ImputerModel",
+    "VectorAssembler",
+    "RandomForestClassificationModel"
+  ],
+  "tiempo_fit_min": 2.5023131052652996,
+  "metricas": {
+    "auc_roc": 0.7449988406347481,
+    "auc_pr": 0.4052394187449773,
+    "accuracy": 0.6424917570819163,
+    "f1_ponderado": 0.6795183930604853,
+    "precision_severo": 0.3199648661526715,
+    "recall_severo": 0.7400841864850151,
+    "f1_severo": 0.44677354709418843,
+    "accuracy_baseline": 0.8049439377967256
+  },
+  "matriz_confusion": {
+    "TN": 192324.0,
+    "FP": 118456.0,
+    "FN": 19574.0,
+    "TP": 55735.0
+  },
+  "top_importancias": {
+    "b_crossing": 0.15122889562151495,
+    "i_lng": 0.14267991624607734,
+    "i_lat": 0.13924779853522987,
+    "i_viento": 0.1271517630256843,
+    "c_estado_idx": 0.11273411025991878,
+    "b_trafficsignal": 0.10708641242020718,
+    "i_presion": 0.10162954619678312,
+    "b_stop": 0.02893985979392113
+  },
+  "observaciones_error": [
+    "Recall más bajo por hora: 05:00 h (0.68) frente a 0.74 global; el modelo detecta peor los accidentes de ese horario.",
+    "Recall más bajo por estado: OR (0.33); posible diferencia en cómo se reporta la severidad o en el entorno vial de esa región.",
+    "Los falsos negativos se distinguen de los aciertos sobre todo en precipitacion (-36% frente a los verdaderos positivos): el modelo falla en ese perfil.",
+    "89% de los falsos negativos tuvo probabilidad >= 0.30: ajustar el umbral de decisión (hoy 0.5) cambiaría recall por precision."
+  ]
+}

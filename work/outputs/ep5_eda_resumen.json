@@ -1,0 +1,124 @@
+{
+  "n_silver": 7728329,
+  "n_muestra": 1933087,
+  "fraccion": 0.25,
+  "pct_severo": 19.46123152883372,
+  "distribucion_severity": [
+    {
+      "Severity": 1,
+      "count": 67366,
+      "pct": 0.8716761411166631
+    },
+    {
+      "Severity": 2,
+      "count": 6156935,
+      "pct": 79.66709233004961
+    },
+    {
+      "Severity": 3,
+      "count": 1299323,
+      "pct": 16.812470069532495
+    },
+    {
+      "Severity": 4,
+      "count": 204705,
+      "pct": 2.648761459301228
+    }
+  ],
+  "top_correlaciones": {
+    "b_crossing": -0.11281694000215153,
+    "b_trafficsignal": -0.10506385110392356,
+    "n_lat": 0.06079834215944889,
+    "b_stop": -0.056502011259790444,
+    "n_presion": 0.05389373418345468,
+    "b_junction": 0.05342181305284106,
+    "b_station": -0.0491311499998662,
+    "n_viento": 0.04415658192569453
+  },
+  "cramers_v": {
+    "c_estado": {
+      "cramers_v": 0.20369454875438572
+    },
+    "c_dia_noche": {
+      "cramers_v": 0.013505686393478841
+    }
+  },
+  "calidad": [
+    {
+      "feature": "temperatura",
+      "% nulos": 0.0,
+      "% fuera de rango físico": 0.0,
+      "% fuera de fences IQR": 0.842,
+      "desv. est.": 18.824
+    },
+    {
+      "feature": "humedad",
+      "% nulos": 0.0,
+      "% fuera de rango físico": 0.0,
+      "% fuera de fences IQR": 0.0,
+      "desv. est.": 22.578
+    },
+    {
+      "feature": "presion",
+      "% nulos": 0.006,
+      "% fuera de rango físico": 0.0,
+      "% fuera de fences IQR": 5.799,
+      "desv. est.": 0.991
+    },
+    {
+      "feature": "visibilidad",
+      "% nulos": 0.0,
+      "% fuera de rango físico": 0.0,
+      "% fuera de fences IQR": 19.178,
+      "desv. est.": 2.667
+    },
+    {
+      "feature": "viento",
+      "% nulos": 0.0,
+      "% fuera de rango físico": 0.001,
+      "% fuera de fences IQR": 3.743,
+      "desv. est.": 5.094
+    },
+    {
+      "feature": "precipitacion",
+      "% nulos": 0.0,
+      "% fuera de rango físico": 0.0,
+      "% fuera de fences IQR": 6.915,
+      "desv. est.": 0.088
+    },
+    {
+      "feature": "lat",
+      "% nulos": 0.0,
+      "% fuera de rango físico": 0.0,
+      "% fuera de fences IQR": 0.0,
+      "desv. est.": 5.073
+    },
+    {
+      "feature": "lng",
+      "% nulos": 0.0,
+      "% fuera de rango físico": 0.0,
+      "% fuera de fences IQR": 0.0,
+      "desv. est.": 17.394
+    }
+  ],
+  "excluir_varianza": [
+    "turningloop",
+    "roundabout",
+    "bump"
+  ],
+  "estrategia": {
+    "nulos": "Imputer con mediana, ajustada SOLO sobre train dentro del Pipeline (evita data leakage). La mediana es robusta a la asimetría de visibilidad, viento y precipitación.",
+    "outliers": "Valores fuera del rango físico plausible (ej. temperatura > 135 °F, viento > 120 mph) se convierten a NULL y luego se imputan. Los atípicos plausibles dentro del rango se mantienen: Random Forest parte el espacio por umbrales, por lo que no se distorsiona con colas largas.",
+    "varianza": "Booleanas con >= 99.9 % de un solo valor se eliminan (no aportan información).",
+    "leakage": "Se excluyen Distance_mi, End_Time, Description y cualquier columna posterior al reporte del accidente."
+  },
+  "hallazgos": [
+    "Clases desbalanceadas: 19.5% severo vs 80.5% no severo (razón 4.1:1). Un modelo que siempre prediga 'no severo' tendría 80.5% de accuracy sin detectar un solo caso grave; se usará ponderación de clases (weightCol) y métricas AUC-ROC, AUC-PR y F1.",
+    "Mayores correlaciones lineales con la severidad: b_crossing (-0.113), b_trafficsignal (-0.105), n_lat (+0.061). La correlación máxima es |0.113|: relaciones lineales débiles, lo que justifica un modelo no lineal.",
+    "Asociación de c_estado con la severidad: V de Cramér = 0.204 (moderada).",
+    "Asociación de c_dia_noche con la severidad: V de Cramér = 0.014 (débil).",
+    "Nulos: la feature con más faltantes es presion (0.0%); se imputa con mediana.",
+    "Outliers: 0.001% de valores (suma por feature) fuera del rango físico, tratados como nulos; mayor cola IQR en visibilidad (19.2%), se mantiene.",
+    "Varianza: 3 booleana(s) con varianza casi nula: ['turningloop', 'roundabout', 'bump']."
+  ]
+}

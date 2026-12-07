@@ -1,0 +1,3 @@
+Aqui se guardan los resultados al correr los notebooks:
+  pipeline_modelo_final/, ep5_eda_resumen.json, ep5_metricas.json, ep5_figs/
+Las tablas silver_delta/ y gold_delta/ de la EP4 ya deben estar en esta carpeta.
